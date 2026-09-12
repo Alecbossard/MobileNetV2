@@ -1,36 +1,195 @@
-# CIFAR-100 MobileNetV2 (Two-Stage Fine-Tuning)
+# MobileNetV2 Fine-Tuning on CIFAR-100
 
-A robust, production-oriented fine-tuning pipeline for **CIFAR-100** using **MobileNetV2**.  
-This project implements a **two-stage training strategy** (transfer learning + fine-tuning) to maximize accuracy on a resource-constrained architecture, achieving **> 71% accuracy** on the test set.
+Two-stage transfer-learning pipeline for **CIFAR-100 image classification** using an ImageNet-pretrained **MobileNetV2** backbone.
 
----
+The project focuses on efficient fine-tuning of a lightweight convolutional neural network through staged training, data augmentation, regularization and an optimized TensorFlow input pipeline.
 
-## 🚀 Features
+## Highlights
 
-- **Two-Stage Training Strategy**
-  1. **Stage 1 – Head Training**  
-     Train only the classification head while the backbone is frozen to stabilize weights.
-  2. **Stage 2 – Fine-Tuning**  
-     Unfreeze the top layers of MobileNetV2 (`FINE_TUNE_AT`) with a lower learning rate for better adaptation.
-
-- **Advanced Regularization**
-  - **Label smoothing** to reduce overfitting by softening hard one-hot targets.
-  - **Data augmentation** with random flip, rotation, translation, and zoom.
-  - **Cosine decay** learning rate scheduling for smoother convergence.
-
-- **Performance Optimization**
-  - **Mixed precision** (`mixed_float16`) automatically enabled on compatible GPUs (e.g., NVIDIA T4) for faster training and lower memory usage.
-  - **Efficient data pipeline** using `tf.data.AUTOTUNE` for parallel mapping and prefetching.
+- ImageNet-pretrained MobileNetV2 backbone
+- Two-stage transfer-learning strategy
+- Selective fine-tuning of upper backbone layers
+- Strong data augmentation
+- Label smoothing
+- Cosine-decay learning-rate scheduling
+- Mixed-precision training on compatible GPUs
+- Efficient `tf.data` pipeline with prefetching
+- Evaluation on both a 1,000-image proxy set and the full CIFAR-100 test set
+- **Reported test accuracy: >71%**
 
 ---
 
-## 🛠️ Requirements
+## Training Strategy
+
+The model is trained in two stages.
+
+### Stage 1 — Classification Head Training
+
+The MobileNetV2 backbone is frozen and a new classification head is trained on CIFAR-100.
+
+```text
+Input Image
+    ↓
+MobileNetV2 Backbone
+    ↓
+Global Average Pooling
+    ↓
+Dropout
+    ↓
+Dense Layer (100 classes)
+```
+
+Only the newly added classification layers are updated during this stage.
+
+This allows the new head to adapt to CIFAR-100 without immediately modifying the pretrained ImageNet representation.
+
+### Stage 2 — Fine-Tuning
+
+After the classification head has stabilized, upper layers of the MobileNetV2 backbone are selectively unfrozen.
+
+Fine-tuning is then performed with a lower learning rate to adapt higher-level visual features to CIFAR-100 while limiting destructive changes to the pretrained representation.
+
+The unfreezing point can be controlled through the `FINE_TUNE_AT` configuration.
+
+---
+
+## Regularization & Data Augmentation
+
+The training pipeline includes several techniques to improve generalization.
+
+### Data Augmentation
+
+Training images are augmented with transformations such as:
+
+- horizontal flipping,
+- rotation,
+- translation,
+- zoom.
+
+### Label Smoothing
+
+Label smoothing is applied to reduce over-confidence and improve generalization.
+
+### Learning-Rate Scheduling
+
+A **cosine-decay** schedule is used to progressively reduce the learning rate during training.
+
+---
+
+## Performance Optimizations
+
+### Mixed Precision
+
+TensorFlow mixed precision (`mixed_float16`) is enabled on compatible hardware.
+
+This can reduce memory usage and improve training throughput on supported GPUs.
+
+### Efficient Input Pipeline
+
+The dataset pipeline uses TensorFlow `tf.data` with:
+
+- parallel mapping,
+- batching,
+- `AUTOTUNE`,
+- prefetching.
+
+This helps keep the training pipeline efficient and minimizes data-loading bottlenecks.
+
+---
+
+## Evaluation
+
+The model is evaluated on two test configurations:
+
+### Proxy Test Set
+
+A fixed subset of **1,000 CIFAR-100 test images** can be used for fast evaluation during experimentation.
+
+### Full Test Set
+
+The final model is also evaluated on the complete **10,000-image CIFAR-100 test set**.
+
+The project reports a final test accuracy of **more than 71%**.
+
+---
+
+## Tech Stack
+
+- Python
+- TensorFlow / Keras
+- MobileNetV2
+- NumPy
+- `tf.data`
+- Mixed Precision
+- Transfer Learning
+- Fine-Tuning
+
+---
+
+## Project Structure
+
+```text
+MobileNetV2/
+├── data_loader.py
+├── train.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+### `data_loader.py`
+
+Responsible for:
+
+- loading CIFAR-100,
+- preparing train/test datasets,
+- preprocessing input images.
+
+### `train.py`
+
+Contains the complete training pipeline:
+
+- MobileNetV2 model creation,
+- classification-head definition,
+- augmentation,
+- Stage 1 training,
+- Stage 2 fine-tuning,
+- learning-rate scheduling,
+- evaluation.
+
+---
+
+## Getting Started
+
+### Prerequisites
 
 - Python 3.9+
-- TensorFlow 2.10+
-- NumPy
+- pip
 
-Install dependencies:
+### Clone the Repository
+
+```bash
+git clone https://github.com/Alecbossard/MobileNetV2.git
+cd MobileNetV2
+```
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -38,64 +197,64 @@ pip install -r requirements.txt
 
 ---
 
-## 📂 Project Structure
-
-```text
-.
-├── data/               # Dataset cache (created on first run)
-├── models/             # Saved model artifacts (.h5)
-├── data_loader.py      # Utilities for downloading/loading CIFAR-100
-├── train.py            # Main training script (2-stage pipeline)
-└── requirements.txt    # Project dependencies
-```
-
----
-
-## ⚡ Usage
-
-Run the training script:
+## Run Training
 
 ```bash
 python train.py
 ```
 
-On the first run, the script will automatically download and cache the CIFAR-100 dataset in the `./data` folder.
+On the first run, CIFAR-100 is downloaded automatically through TensorFlow/Keras.
 
 ---
 
-## ⚙️ Configuration
+## Main Configuration
 
-You can customize hyperparameters via environment variables or by editing `train.py` directly.
+The main hyperparameters can be adjusted in the training script.
 
-| Parameter       | Default | Description                               |
-|-----------------|---------|-------------------------------------------|
-| `IMG_SIZE`      | 128     | Input image size (128×128)                |
-| `BATCH`         | 64      | Batch size                                |
-| `EPOCHS_STAGE1` | 15      | Epochs for head training (frozen backbone)|
-| `EPOCHS_STAGE2` | 10      | Epochs for fine-tuning (unfrozen backbone)|
+Typical settings include:
 
-Example with custom settings:
+| Parameter | Purpose |
+|---|---|
+| `IMG_SIZE` | Input image resolution |
+| `BATCH` | Batch size |
+| `EPOCHS_STAGE1` | Number of frozen-backbone training epochs |
+| `EPOCHS_STAGE2` | Number of fine-tuning epochs |
+| `FINE_TUNE_AT` | Layer index from which MobileNetV2 is unfrozen |
 
-```bash
-BATCH=128 EPOCHS_STAGE2=20 python train.py
-```
-
-(You can also use your shell's syntax for setting environment variables on Windows / PowerShell.)
+The current pipeline uses a two-stage setup with a frozen backbone first, followed by low-learning-rate fine-tuning.
 
 ---
 
-## 📊 Results
+## Why MobileNetV2?
 
-The model is evaluated on:
-- A fixed **1000-image test subset** (proxy for the challenge target).
-- The **full CIFAR-100 test set**.
+MobileNetV2 is a lightweight CNN architecture designed to provide a strong trade-off between:
 
-- **Target accuracy**: > 70% on CIFAR-100.
-- **Inference speed**: ~15 ms per image (on T4 GPU / edge-equivalent hardware).
+- model size,
+- computational cost,
+- inference efficiency,
+- classification performance.
+
+This makes it a useful architecture for experimenting with transfer learning and resource-conscious computer vision systems.
 
 ---
 
-## 📎 Notes
+## Possible Extensions
 
-- This repository is designed as a clean baseline for CIFAR-100 transfer learning with MobileNetV2.
-- You can plug this into experiment tracking tools (e.g., Weights & Biases, TensorBoard) by adding callbacks in `train.py`.
+Potential improvements include:
+
+- TensorBoard or Weights & Biases experiment tracking,
+- confusion-matrix analysis,
+- per-class accuracy evaluation,
+- Grad-CAM visualizations,
+- model export to TensorFlow Lite,
+- quantization,
+- benchmarking on embedded or edge hardware.
+
+---
+
+## Author
+
+**Alec Bossard**  
+Engineering student in Robotics and Interactive Systems at UPSSITECH – University of Toulouse.
+
+[LinkedIn](https://www.linkedin.com/in/alec-bossard/)
