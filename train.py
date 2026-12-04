@@ -2,10 +2,9 @@ import os
 import math
 import tensorflow as tf
 from tensorflow.keras import layers, models, mixed_precision
-from tensorflow.keras.applications import MobileNetV2
-from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau, ModelCheckpoint
 from data_loader import load_cifar100_arrays, _ensure_dir
+from image_backbone import IMG_SIZE, build_image_backbone, preprocess_input
 
 # ==========================================
 # Configuration & Setup
@@ -15,7 +14,6 @@ MODELS_DIR = "./models"
 _ensure_dir(MODELS_DIR)
 
 # Hyperparameters
-IMG_SIZE = (128, 128)  # 128px for MobileNetV2
 BATCH_SIZE = int(os.environ.get("BATCH", 64))
 EPOCHS_STAGE1 = 15  # Head training
 EPOCHS_STAGE2 = 10  # Fine-tuning
@@ -110,7 +108,7 @@ def build_model():
     ], name="data_augmentation")
 
     # Base Model (MobileNetV2)
-    base = MobileNetV2(weights="imagenet", include_top=False, input_shape=IMG_SIZE + (3,))
+    base = build_image_backbone()
     base.trainable = False  # Frozen initially
 
     inputs = layers.Input(shape=IMG_SIZE + (3,))

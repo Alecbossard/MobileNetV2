@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "manifest_sha256": "6b02636e256991ed3221e7b02433c4e79bbad654afc3bf853dc50d70c07d8b70",
+  "selection_sha256": "d1f93016d45474e67e933b4246fc2bd414b7039ac00b90172116ea5661399d70",
+  "bundle_sha256": {
+    "encoder.weights.h5": "7ca92efbc4deeb04a0d40a86c30e024185c96cc013fa23b155540ef377ce1507",
+    "transforms.joblib": "ebf6bd9dcceaaeb84e3750a37c88c4e85c55ed7e0c4969cdff837aa82c5e6389",
+    "image.keras": "254df60b9bd2baa6471ec151e1e28b16edc9ba2dbb6238ecdbd31fee62317edc",
+    "title.keras": "a9dd0b2a544e70b4b328302357c7965d2bdf2e2edfcccc2374a6ec970d55dd43",
+    "attributes.keras": "da25d5fd5081cc2efb02e51f922319597194feed797beffae09e3c4310b4611b",
+    "concat.keras": "7bf5e3f7d9aaeac40276936ce7e3bac2e78b77763ed14d73c8c36a0c83f9120c",
+    "gated.keras": "ee18d915fbdafcce29cc00f65cbc94422236c8f64417717d0676ede63409f337",
+    "gated_no_image.keras": "3f21b00f6f6a415a9965d440f93fd1c355b69aa3781343901fedf49e6130620a",
+    "gated_no_title.keras": "eef8a5614215c9c1a2b289be446961a2f2a15f72ca21e2ded8266ffc88756f66",
+    "gated_no_attributes.keras": "23ce61d77a1445f48428351cb8339b68d6a13d313148bd5b376e1c9ca537088d"
+  },
+  "selected_on_validation": "concat",
+  "test_split": "test",
+  "review_fraction": 0.05,
+  "review_count": "floor(fraction * number of rows)",
+  "ranking": "score descending, opaque row ID ascending",
+  "stratum_recall": "within each full-queue selection, count reviewed positives over all positives of that kind",
+  "scenarios": {
+    "complete": [],
+    "no_image": [
+      "image"
+    ],
+    "no_title": [
+      "title"
+    ],
+    "no_attributes": [
+      "attributes"
+    ]
+  },
+  "bootstrap": {
+    "seed": 510596377,
+    "replicates": 2000,
+    "interval": "paired family bootstrap percentile 2.5/97.5, first minus second"
+  },
+  "method_sha256": {
+    "benchmark.py": "d1f69303e2c73db2139a1c16dce3e380df33cd34a16fdf4b395da215d287f43d",
+    "metrics.py": "0dcb11406b4074b3423f4855a81df5bfd8652470240a35e55fc852afd6d6c1f8",
+    "model.py": "aa84d4d3f6aa8e165362127d05b5ff465931051654610baa3e4a8c4c27f0bd48"
+  }
+}

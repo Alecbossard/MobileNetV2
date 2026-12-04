@@ -1,260 +1,65 @@
-# MobileNetV2 Fine-Tuning on CIFAR-100
+# Catalog consistency with MobileNetV2
 
-Two-stage transfer-learning pipeline for **CIFAR-100 image classification** using an ImageNet-pretrained **MobileNetV2** backbone.
+This project ranks product listings by the likelihood that their photo, English title and structured attributes disagree. A fixed review budget models the work of a catalog reviewer who can inspect 5% of a batch. The project demonstrates dataset design, multimodal learning, statistical evaluation and local serving for the product-catalog track described in [Amazon Applied Scientist internship 10596377](https://www.amazon.jobs/en/jobs/10596377).
 
-The project focuses on efficient fine-tuning of a lightweight convolutional neural network through staged training, data augmentation, regularization and an optimized TensorFlow input pipeline.
+The original CIFAR-100 script remains available as `python train.py`. Both entry points use the same ImageNet-initialized MobileNetV2 backbone factory. Catalog training freezes the image encoder and compares small heads on cached image embeddings.
 
-## Highlights
+## Reproduce the ABO run
 
-- ImageNet-pretrained MobileNetV2 backbone
-- Two-stage transfer-learning strategy
-- Selective fine-tuning of upper backbone layers
-- Strong data augmentation
-- Label smoothing
-- Cosine-decay learning-rate scheduling
-- Mixed-precision training on compatible GPUs
-- Efficient `tf.data` pipeline with prefetching
-- Evaluation on both a 1,000-image proxy set and the full CIFAR-100 test set
-- **Reported test accuracy: >71%**
+Use Python 3.12. The reference run used a Windows CPU. Start from the repository root in PowerShell.
 
----
-
-## Training Strategy
-
-The model is trained in two stages.
-
-### Stage 1 — Classification Head Training
-
-The MobileNetV2 backbone is frozen and a new classification head is trained on CIFAR-100.
-
-```text
-Input Image
-    ↓
-MobileNetV2 Backbone
-    ↓
-Global Average Pooling
-    ↓
-Dropout
-    ↓
-Dense Layer (100 classes)
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-catalog.txt
+.\.venv\Scripts\python.exe -m catalog.data --root data/catalog --pairs 360 --seed 42 --workers 24
+.\.venv\Scripts\python.exe -m catalog.train --root data/catalog --output models/catalog --seed 371831 --epochs 18 --batch-size 48
+.\.venv\Scripts\python.exe -m catalog.benchmark --root data/catalog --bundle models/catalog --output results --freeze
+.\.venv\Scripts\python.exe -m catalog.benchmark --root data/catalog --bundle models/catalog --output results
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Only the newly added classification layers are updated during this stage.
+On Linux or macOS, use `python3.12 -m venv .venv` and `./.venv/bin/python` in the same commands. The first run downloads public ABO metadata and selected catalog images, and Keras downloads the ImageNet weights. The manifest, raw inputs, features and per-row scores stay under `data/catalog/`. The trained heads and fitted transforms stay under `models/catalog/`. Git ignores both directories.
 
-This allows the new head to adapt to CIFAR-100 without immediately modifying the pretrained ImageNet representation.
+The trainer preserves completed bundles. For a fresh repeat in the same checkout, change `--output models/catalog` to `--output models/catalog-repeat` in the training command and use that path for the benchmark and API `--bundle` arguments.
 
-### Stage 2 — Fine-Tuning
+The data command groups possible variants before partitioning, pairs colors within a product type, and retains the original listings alongside controlled image swaps and color edits. The training command fits the title vocabulary and structured attribute encoder on training rows. Three single-source models, concatenation, learned masked fusion and three retrained two-source ablations use the same family splits. The validation ranking selects the serving model. The first benchmark command records the test rules and validation decision; the second evaluates the held-out families, including missing-input scenarios and paired family intervals.
 
-After the classification head has stabilized, upper layers of the MobileNetV2 backbone are selectively unfrozen.
+## Try the local API
 
-Fine-tuning is then performed with a lower learning rate to adapt higher-level visual features to CIFAR-100 while limiting destructive changes to the pretrained representation.
+Run this in one terminal.
 
-The unfreezing point can be controlled through the `FINE_TUNE_AT` configuration.
-
----
-
-## Regularization & Data Augmentation
-
-The training pipeline includes several techniques to improve generalization.
-
-### Data Augmentation
-
-Training images are augmented with transformations such as:
-
-- horizontal flipping,
-- rotation,
-- translation,
-- zoom.
-
-### Label Smoothing
-
-Label smoothing is applied to reduce over-confidence and improve generalization.
-
-### Learning-Rate Scheduling
-
-A **cosine-decay** schedule is used to progressively reduce the learning rate during training.
-
----
-
-## Performance Optimizations
-
-### Mixed Precision
-
-TensorFlow mixed precision (`mixed_float16`) is enabled on compatible hardware.
-
-This can reduce memory usage and improve training throughput on supported GPUs.
-
-### Efficient Input Pipeline
-
-The dataset pipeline uses TensorFlow `tf.data` with:
-
-- parallel mapping,
-- batching,
-- `AUTOTUNE`,
-- prefetching.
-
-This helps keep the training pipeline efficient and minimizes data-loading bottlenecks.
-
----
-
-## Evaluation
-
-The model is evaluated on two test configurations:
-
-### Proxy Test Set
-
-A fixed subset of **1,000 CIFAR-100 test images** can be used for fast evaluation during experimentation.
-
-### Full Test Set
-
-The final model is also evaluated on the complete **10,000-image CIFAR-100 test set**.
-
-The project reports a final test accuracy of **more than 71%**.
-
----
-
-## Tech Stack
-
-- Python
-- TensorFlow / Keras
-- MobileNetV2
-- NumPy
-- `tf.data`
-- Mixed Precision
-- Transfer Learning
-- Fine-Tuning
-
----
-
-## Project Structure
-
-```text
-MobileNetV2/
-├── data_loader.py
-├── train.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+```powershell
+.\.venv\Scripts\python.exe -m catalog.api --bundle models/catalog --host 127.0.0.1 --port 8000
 ```
 
-### `data_loader.py`
+Run the demo in a second terminal. It sends real ABO examples, including requests with missing inputs, and saves loopback HTTP latency measurements for batches of 1, 8 and 16.
 
-Responsible for:
-
-- loading CIFAR-100,
-- preparing train/test datasets,
-- preprocessing input images.
-
-### `train.py`
-
-Contains the complete training pipeline:
-
-- MobileNetV2 model creation,
-- classification-head definition,
-- augmentation,
-- Stage 1 training,
-- Stage 2 fine-tuning,
-- learning-rate scheduling,
-- evaluation.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.9+
-- pip
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/Alecbossard/MobileNetV2.git
-cd MobileNetV2
+```powershell
+.\.venv\Scripts\python.exe -m catalog.demo --root data/catalog --url http://127.0.0.1:8000 --batch-sizes 1 8 16 --repetitions 30 --output results/api_demo.json
 ```
 
-### Create a Virtual Environment
+`POST /score` accepts a JSON `listings` array with 1 to 32 entries. Supply a unique `id` and at least one of `title`, `attributes` (string-to-string mapping) and `image_base64` (JPEG, PNG or WebP). Recognized structured fields are `product_type`, `brand`, `color` and `material`. The response contains the selected model and the inputs sorted by decreasing score, with ascending ID resolving ties. `GET /health` reports the loaded model and `/docs` shows the request schema.
 
-```bash
-python -m venv .venv
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/score -Method Post -ContentType 'application/json' -Body '{"listings":[{"id":"example","title":"Blue ceramic mug","attributes":{"product_type":"mug","color":"blue","material":"ceramic"}}]}'
 ```
 
-Activate it:
+## Results and sources
 
-```bash
-# Linux / macOS
-source .venv/bin/activate
+- [Technical report](TECHNICAL_REPORT.md)
+- [Benchmark by model, corruption and missing input](results/benchmark.json)
+- [Frozen benchmark protocol](results/protocol.json)
+- [Live API demo and latency](results/api_demo.json)
+- [Amazon Berkeley Objects dataset and citation](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)
 
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+## CIFAR-100 entry point
+
+```powershell
+.\.venv\Scripts\python.exe train.py
 ```
 
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Run Training
-
-```bash
-python train.py
-```
-
-On the first run, CIFAR-100 is downloaded automatically through TensorFlow/Keras.
-
----
-
-## Main Configuration
-
-The main hyperparameters can be adjusted in the training script.
-
-Typical settings include:
-
-| Parameter | Purpose |
-|---|---|
-| `IMG_SIZE` | Input image resolution |
-| `BATCH` | Batch size |
-| `EPOCHS_STAGE1` | Number of frozen-backbone training epochs |
-| `EPOCHS_STAGE2` | Number of fine-tuning epochs |
-| `FINE_TUNE_AT` | Layer index from which MobileNetV2 is unfrozen |
-
-The current pipeline uses a two-stage setup with a frozen backbone first, followed by low-learning-rate fine-tuning.
-
----
-
-## Why MobileNetV2?
-
-MobileNetV2 is a lightweight CNN architecture designed to provide a strong trade-off between:
-
-- model size,
-- computational cost,
-- inference efficiency,
-- classification performance.
-
-This makes it a useful architecture for experimenting with transfer learning and resource-conscious computer vision systems.
-
----
-
-## Possible Extensions
-
-Potential improvements include:
-
-- TensorBoard or Weights & Biases experiment tracking,
-- confusion-matrix analysis,
-- per-class accuracy evaluation,
-- Grad-CAM visualizations,
-- model export to TensorFlow Lite,
-- quantization,
-- benchmarking on embedded or edge hardware.
-
----
+`train.py` downloads CIFAR-100 on its first run and trains a classification head over the frozen backbone before selective fine-tuning. The script reports evaluation on the configured 1,000-image proxy test set and saves models under `models/`.
 
 ## Author
 
-**Alec Bossard**  
-Engineering student in Robotics and Interactive Systems at UPSSITECH – University of Toulouse.
-
-[LinkedIn](https://www.linkedin.com/in/alec-bossard/)
+**Alec Bossard**, engineering student in Robotics and Interactive Systems at UPSSITECH, University of Toulouse. [LinkedIn](https://www.linkedin.com/in/alec-bossard/)
