@@ -1,5 +1,11 @@
 # MobileNetV2 catalog consistency in preproduction
 
+## Final validation
+
+The closure audit reconciled all 19 measured stages with 57 compressed streams. It checked the SHA-256 hashes, readable request and event records, and reproduced the request counts and latency summaries. The full test suite passed all 38 tests, including the ABO split and HTTP parity tests. The original measurements and frozen queues were retained. [Evidence inventory](results/preprod/charge/inventory.json)
+
+Live checks confirmed both existing V1 replicas ready on Windows loopback. Each reproduced the six frozen offline ranks with zero absolute score error. Both V1 and V2 release manifests matched the previously recorded files and the validation-selected ABO bundle. The V2 traffic and rollback evidence comes from the original rolling exercise. [Final live parity](results/preproduction/final_parity.json) · [Rolling exercise](results/preprod/charge/rollout.json)
+
 ## Deployment
 
 The lab uses one Windows 11 host with an AMD Ryzen 7 7435HS (8 physical cores, 16 logical CPUs) and 16,069 MiB of usable RAM. Uvicorn processes A and B listen on loopback ports 8101 and 8102. The load client alternates replicas, probes readiness, and can retry a request once on the ready peer after a connection failure or gateway/unavailable response if its original deadline allows. Both worker processes and the generator share the host. B is stopped during the one-replica measurements.
@@ -39,7 +45,9 @@ The inventory reconciles 19 measured stages against 57 compressed streams and re
 
 The separate ABO cohort contains 60 rows from 60 families. Reconstructed metadata components exclude families from train, validation and test. Exact and perceptual photo checks use the 1,688 original candidate photos and all accepted pilot source and donor photos. The seeded cohort has 57 untouched ABO listings, two same-family photo swaps and one color-attribute edit. The private provenance records the source listing and image identifiers and checksums. The blind review page reveals the provided photo, title and attributes. It offers consistent, inconsistent and indeterminate verdicts. The queue budget is three rows per method, frozen before scoring, with opaque ID ordering for ties. [Pilot freeze](results/pilot/protocol.json)
 
-A Codex visual pass of all rows was recorded before computing either ranking. It identified 44 consistent, 7 inconsistent and 9 indeterminate rows. Four of the seven observed discrepancies were in untouched rows. The findings below use one exploratory reviewer and need independent human confirmation.
+### Exploratory Codex review
+
+A Codex visual pass of all rows was recorded before computing either ranking. It identified 44 consistent, 7 inconsistent and 9 indeterminate rows. Four of the seven observed discrepancies were in untouched rows. The closure audit matched all 60 review IDs and verified the protocol, scores and annotation hashes.
 
 | Method | Queue | Hits on visual review | Queue precision | Recall among known discrepancies | Untouched hits | Injected edits hit |
 |---|---:|---:|---:|---:|---:|---:|
@@ -48,8 +56,12 @@ A Codex visual pass of all rows was recorded before computing either ranking. It
 
 Both queues had one known false positive and zero indeterminate rows. All nine indeterminate rows were outside both queues, yielding a 12.5%–28.6% recall range for each under extreme assignments. The shared hit was a black shoe with its color edited to pink. Concat alone found a simulated black moccasin shown under a brown title and brown attribute. The rule alone found an untouched light-gray sofa with a brown attribute. Its watch false positive illustrates a limitation of matching a single color token because the dial is white and the strap is blue. The holdout shows one example of a photo-only gain on an injected row and a tie overall, with fewer untouched hits for concat. [Blind verdicts](results/pilot/visual_annotations.csv) · [Visual evaluation](results/pilot/adjudicated_model_assisted.json) · [Injected edits](results/pilot/synthetic.json)
 
+### Human adjudication
+
+No human verdict CSV was supplied for the 60 frozen IDs. Human precision, recall and reviewer agreement remain open. The outstanding evidence is a completed blind-review CSV against those IDs, evaluated with the existing three-slot queues and reported separately for untouched and injected rows.
+
 ## Limits to defend
 
-- Both replicas share the same CPU, RAM, network stack and failure domain. Inter-host latency, firewall and routing behavior, clock consistency, peer discovery and failover after losing the host require a second authorized machine and an independent driver.
+- One authorized physical host was available for validation. Both replicas share the same CPU, RAM, network stack and failure domain. The outstanding cross-host evidence is fixed-batch parity across a private network, a 30-minute load run, loss of a physical host and a rolling rollback, with per-host traces recording request losses, retries and recovery times.
 - The version exercise changes the runtime profile while keeping the checkpoint fixed. It validates identity, distribution, recovery and ranking parity when the release changes. Model-quality regressions under new weights require their own reference fixture.
-- The low-prevalence review sample is small, color-centered and partially simulated. A human CSV can be evaluated against the same frozen queues. Label agreement and production prevalence are unmeasured.
+- The review sample is small, color-centered and partially simulated. Its estimated error prevalence is specific to these sampled listings and exploratory verdicts.
