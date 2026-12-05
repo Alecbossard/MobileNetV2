@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "seed": 510596377,
+  "rows": 60,
+  "source": "official ABO S3 small JPEGs + all listing shards",
+  "review_fraction": 0.05,
+  "queue_budget": 3,
+  "tie_breaker": "opaque ID ascending",
+  "reference_manifest_sha256": "6b02636e256991ed3221e7b02433c4e79bbad654afc3bf853dc50d70c07d8b70",
+  "reference_selection_sha256": "d1f93016d45474e67e933b4246fc2bd414b7039ac00b90172116ea5661399d70",
+  "reference_bundle_sha256": {
+    "encoder.weights.h5": "7ca92efbc4deeb04a0d40a86c30e024185c96cc013fa23b155540ef377ce1507",
+    "transforms.joblib": "ebf6bd9dcceaaeb84e3750a37c88c4e85c55ed7e0c4969cdff837aa82c5e6389",
+    "image.keras": "254df60b9bd2baa6471ec151e1e28b16edc9ba2dbb6238ecdbd31fee62317edc",
+    "title.keras": "a9dd0b2a544e70b4b328302357c7965d2bdf2e2edfcccc2374a6ec970d55dd43",
+    "attributes.keras": "da25d5fd5081cc2efb02e51f922319597194feed797beffae09e3c4310b4611b",
+    "concat.keras": "7bf5e3f7d9aaeac40276936ce7e3bac2e78b77763ed14d73c8c36a0c83f9120c",
+    "gated.keras": "ee18d915fbdafcce29cc00f65cbc94422236c8f64417717d0676ede63409f337",
+    "gated_no_image.keras": "3f21b00f6f6a415a9965d440f93fd1c355b69aa3781343901fedf49e6130620a",
+    "gated_no_title.keras": "eef8a5614215c9c1a2b289be446961a2f2a15f72ca21e2ded8266ffc88756f66",
+    "gated_no_attributes.keras": "23ce61d77a1445f48428351cb8339b68d6a13d313148bd5b376e1c9ca537088d"
+  },
+  "reference_photo_candidates_checked": 1688,
+  "abo_source_metadata_sha256": {
+    "listings/metadata/listings_0.json.gz": "c5e7723f4a4afa3da4f35c497ab30ac0f8ee5b3e473ec0ffa897511e127e9324",
+    "listings/metadata/listings_1.json.gz": "3c1b0d27a008d7db96b22baac53f613cba3322ae1bddca3da90f92c2834550c2",
+    "listings/metadata/listings_2.json.gz": "90efc22137ddff87db5889d807b60c19e39f157d74ae7f4e8e95270223cbbf3c",
+    "listings/metadata/listings_3.json.gz": "72ffc22271d1ce3e091731c12a24d6875c9864a11fc1966272248b018e25a291",
+    "listings/metadata/listings_4.json.gz": "7ff0d40dbfa23c6f0972e1814177f15aa866511f96e4720e5c860c9d314719c5",
+    "listings/metadata/listings_5.json.gz": "06b88440b35b47a1924ba15e4b2a7b86b62069fd3a02b79bbf361ef9371d8f7f",
+    "listings/metadata/listings_6.json.gz": "2cea3adb5f6d8680f62676e6bbb5e3585a08e089687199755dbfe97d23e60376",
+    "listings/metadata/listings_7.json.gz": "8a1a5a4c7c8b426cc081baeb51c84e934218934faffd439732bafd567d4e4c1c",
+    "listings/metadata/listings_8.json.gz": "5bcaf1ed85c34f204da3d3e787730ad228a96c410565a4fdb57826a297d868cc",
+    "listings/metadata/listings_9.json.gz": "e1a8d0ce00d7d1b858db7bcc384e3301a939f449ded3c04aa8e1ef6bd2a123ae",
+    "listings/metadata/listings_a.json.gz": "1655cdb9b83e46f3d5bf870bb92ba4259cb3ba85c7e3fc19786f4da1ba60d648",
+    "listings/metadata/listings_b.json.gz": "73df50844054d7f33553012f6f606e8128bc83762acadf9a63440ee39f55349b",
+    "listings/metadata/listings_c.json.gz": "6339e61243aa6c9ea88c29cfc72e1e005a7c6c2152185e21ceabe8c8046271c6",
+    "listings/metadata/listings_d.json.gz": "b7e252bbff66da0084420ccbbec6d36ed251cadefb1daababd3709114a07e299",
+    "listings/metadata/listings_e.json.gz": "9240ddbe9f1712c2179ca8eb2f70efa4053a243bbb2609df3609d4933524a45a",
+    "listings/metadata/listings_f.json.gz": "0ef3dd735b0542d017c45d7feb939eeeb01d4d1b37398d17b031fd84d8f5bb1b",
+    "images/metadata/images.csv.gz": "915263ef354d7a5d3503e899e610082f510c0011cccd5b4dc4f4c5efa86ef539"
+  },
+  "source_product_types": [
+    "shoes",
+    "home",
+    "boot",
+    "sandal",
+    "chair",
+    "cellular phone case",
+    "home bed and bath",
+    "home furniture and decor",
+    "sofa",
+    "accessory"
+  ],
+  "eligible_held_out_sources_before_type_filter": 19911,
+  "family_join": "Same benchmark joins by ABO IDs, models, normalized titles and candidate main-image fingerprints.",
+  "pilot_photo_dedup": "Exact SHA-256 or <=6 128-bit dHash bits with RGB histogram TV <=0.25 against benchmark and pilot.",
+  "untouched_sampling": "Round-robin, ten largest type pools; seeded hash selection within product type.",
+  "mutation_seeding": "Seeded variant-pair order before untouched sampling; same-family pairs, differing colors, histogram TV >= 0.40.",
+  "mutations": {
+    "photo_swap": 2,
+    "attribute_edit": 1
+  },
+  "synthetic_label": "Is the row one of the prespecified edits?",
+  "human_ground_truth": "Independent blind verdict. Untouched ABO records have unknown correctness.",
+  "annotation_policy": "Include clear visible or explicit contradictions. Use indeterminate when evidence cannot support a verdict.",
+  "methods": {
+    "concat": "Validation-selected frozen catalog scorer",
+    "color_rule": "exactly one recognized canonical title color and one attribute color; 1 if different, 0 otherwise"
+  },
+  "private_rows_sha256": "d4d770ce7ac8859bd65d2fdadb096fe5e567ac074027b85a3b23337b4d493324",
+  "review_html_sha256": "5d0673cec51ab10526937d163e5c939e9f9a9077b1fb1a69fff5686ba20efbfe",
+  "method_sha256": {
+    "pilot": "99cc6b9d8d11f6c202e90dc3d457bfa0315ab104fb8e37859ac3ed7ca49ff98f",
+    "review": "8b421489bb7524e3f56bb60495b5a86cb0031d7ded6a47a3b10eee717a9e1bc2",
+    "catalog_model": "0873ceb5c71aa0f732c805234db613ee157de014a5d2e7853ea5648d7f1e8ec9",
+    "catalog_metrics": "04c0c265575fc4fc3536be33de0c6ffb63295a5c2963097c4218b42c4bdabcba",
+    "catalog_data": "3ac1687b9576e985ddadfd699f8e12f15d6682169fb97ed86b931ec440ef8ff0"
+  }
+}

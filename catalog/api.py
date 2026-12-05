@@ -78,9 +78,13 @@ def decode_image(encoded: str) -> bytes:
     return image_bytes
 
 
-def create_app(scorer) -> FastAPI:
+def create_app(scorer, *, identity=None) -> FastAPI:
     app = FastAPI(title="Catalog Consistency", version="1.0")
     inference_lock = Lock()
+    if identity is not None:
+        from preprod.service import instrument
+
+        instrument(app, identity, scorer.selected)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, error: RequestValidationError) -> JSONResponse:
@@ -91,11 +95,14 @@ def create_app(scorer) -> FastAPI:
         return JSONResponse(status_code=422, content={"detail": details})
 
     @app.get("/health")
-    def health() -> dict[str, str]:
-        return {"status": "ok", "model": scorer.selected}
+    def health() -> dict:
+        return {
+            "status": "ok", "model": scorer.selected,
+            **(identity.as_dict() if identity is not None else {}),
+        }
 
     @app.post("/score", response_model=Ranking)
-    def score(batch: Batch) -> Ranking:
+    def score(batch: Batch, request: Request) -> Ranking:
         ids = [listing.id for listing in batch.listings]
         if len(set(ids)) != len(ids):
             raise HTTPException(status_code=422, detail="listing IDs must be unique within the batch")
@@ -120,6 +127,7 @@ def create_app(scorer) -> FastAPI:
                 )
             rows.append({"id": listing.id, "title": title, "attributes": attributes or None, "image": image})
 
+        request.state.listings = len(rows)
         with inference_lock:
             scores = scorer.score(rows)
         ranked = sorted(zip(ids, scores, strict=True), key=lambda item: (-item[1], item[0]))

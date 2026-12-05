@@ -1,0 +1,42 @@
+{
+  "scope": "Request-free absolute monotonic deadlines, 144 arrivals per method and rate, during initial soak.",
+  "source": "https://docs.python.org/3.12/library/time.html#time.sleep",
+  "samples": [
+    {
+      "timer": "event_loop",
+      "rate_req_s": 12,
+      "lag_ms": {
+        "p50": 8.046,
+        "p95": 15.19,
+        "p99": 16.021
+      }
+    },
+    {
+      "timer": "event_loop",
+      "rate_req_s": 24,
+      "lag_ms": {
+        "p50": 7.648,
+        "p95": 14.664,
+        "p99": 15.491
+      }
+    },
+    {
+      "timer": "thread_waitable_timer",
+      "rate_req_s": 12,
+      "lag_ms": {
+        "p50": 0.635,
+        "p95": 0.972,
+        "p99": 1.194
+      }
+    },
+    {
+      "timer": "thread_waitable_timer",
+      "rate_req_s": 24,
+      "lag_ms": {
+        "p50": 0.705,
+        "p95": 1.128,
+        "p99": 1.199
+      }
+    }
+  ]
+}

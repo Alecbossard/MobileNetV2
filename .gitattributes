@@ -1,0 +1,5 @@
+# Preserve byte-level evidence hashes across Windows and POSIX checkouts.
+/results/preprod/charge/*.json text eol=lf
+/results/preprod/charge/parity/*.json -text whitespace=cr-at-eol
+/results/pilot/protocol.json -text whitespace=cr-at-eol
+/results/pilot/*.csv text eol=lf

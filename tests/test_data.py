@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -44,7 +45,7 @@ def test_partition_verifier_rejects_cross_partition_donors():
 
 
 def test_prepared_abo_partitions_and_counterfactuals():
-    root = Path("data/catalog")
+    root = Path(os.environ.get("CATALOG_DATA_DIR", "data/catalog"))
     manifest = root / "manifest.jsonl"
     if not manifest.exists():
         pytest.skip("Prepare the ABO data to verify real partitions")

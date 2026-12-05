@@ -1,0 +1,2 @@
+-r requirements-catalog.txt
+psutil==7.0.0

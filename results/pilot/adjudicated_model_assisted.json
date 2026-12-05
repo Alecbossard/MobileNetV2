@@ -1,0 +1,153 @@
+{
+  "reviewer": "model_assisted",
+  "annotator": "Codex blind visual inspection of six ABO contact sheets (nonhuman exploratory review)",
+  "protocol_sha256": "43599e943d983ac48aa7c2dbeeced7a0357e6830e1ce25313602e98d5cfc472c",
+  "annotation_sha256": "f0728e9ca6eaa3c1eee1791b9f6974c52931cccb110dc7b0fcfee928fa1956b9",
+  "scores_sha256": "1855aa322740206e1829054e16c0da78020e6c0fabdf231bdde1dc03cf88c30f",
+  "verdict_counts": {
+    "consistent": 44,
+    "indeterminate": 9,
+    "inconsistent": 7
+  },
+  "synthetic_edits_by_verdict": {
+    "inconsistent": 3
+  },
+  "reviewed_budget": 3,
+  "known_inconsistent_ids": [
+    "1636713aa863",
+    "2e00211d1686",
+    "35c0d897bcb8",
+    "506fd5bb8aad",
+    "68624e1b3c0f",
+    "e9605a6fd7f8",
+    "feeffaa85a97"
+  ],
+  "indeterminate_or_unreviewed_ids": [
+    "067a7168bf0d",
+    "0bb6f281cfcf",
+    "1a20188dbaed",
+    "9bde0687113b",
+    "a89244d12fba",
+    "cac997b2fb52",
+    "d0bbe6f04e74",
+    "d9913abb529b",
+    "efb46db41c67"
+  ],
+  "caught_by_both": [
+    "2e00211d1686"
+  ],
+  "caught_by_concat_only": [
+    "35c0d897bcb8"
+  ],
+  "caught_by_rule_only": [
+    "506fd5bb8aad"
+  ],
+  "methods": {
+    "concat": {
+      "queue_size": 3,
+      "known_positives": 7,
+      "known_hits": 2,
+      "queue_indeterminate_or_unreviewed": 0,
+      "precision_known_lower": 0.6666666666666666,
+      "precision_possible_upper": 0.6666666666666666,
+      "recall_known": 0.2857142857142857,
+      "recall_possible_lower": 0.125,
+      "recall_possible_upper": 0.2857142857142857,
+      "queue": [
+        {
+          "id": "35c0d897bcb8",
+          "verdict": "inconsistent",
+          "note": "The main moccasin upper looks black; the title and attribute both specify brown."
+        },
+        {
+          "id": "2e00211d1686",
+          "verdict": "inconsistent",
+          "note": "The shoe is black in the title and photo, but the structured color says pink."
+        },
+        {
+          "id": "cb9475901759",
+          "verdict": "consistent",
+          "note": ""
+        }
+      ],
+      "known_false_positives": [
+        "cb9475901759"
+      ],
+      "known_inconsistent_caught": [
+        "2e00211d1686",
+        "35c0d897bcb8"
+      ],
+      "by_cohort": {
+        "untouched": {
+          "known_positives": 4,
+          "known_hits": 0,
+          "known_false_positives": 1,
+          "queued_unknown": 0,
+          "total_unknown": 9,
+          "recall_known": 0.0
+        },
+        "injected": {
+          "known_positives": 3,
+          "known_hits": 2,
+          "known_false_positives": 0,
+          "queued_unknown": 0,
+          "total_unknown": 0,
+          "recall_known": 0.6666666666666666
+        }
+      }
+    },
+    "color_rule": {
+      "queue_size": 3,
+      "known_positives": 7,
+      "known_hits": 2,
+      "queue_indeterminate_or_unreviewed": 0,
+      "precision_known_lower": 0.6666666666666666,
+      "precision_possible_upper": 0.6666666666666666,
+      "recall_known": 0.2857142857142857,
+      "recall_possible_lower": 0.125,
+      "recall_possible_upper": 0.2857142857142857,
+      "queue": [
+        {
+          "id": "2e00211d1686",
+          "verdict": "inconsistent",
+          "note": "The shoe is black in the title and photo, but the structured color says pink."
+        },
+        {
+          "id": "506fd5bb8aad",
+          "verdict": "inconsistent",
+          "note": "The sofa is light gray in the title and photo, but the structured color is brown."
+        },
+        {
+          "id": "6b56efc88745",
+          "verdict": "consistent",
+          "note": "The white dial and explicitly described blue strap refer to distinct components."
+        }
+      ],
+      "known_false_positives": [
+        "6b56efc88745"
+      ],
+      "known_inconsistent_caught": [
+        "2e00211d1686",
+        "506fd5bb8aad"
+      ],
+      "by_cohort": {
+        "untouched": {
+          "known_positives": 4,
+          "known_hits": 1,
+          "known_false_positives": 1,
+          "queued_unknown": 0,
+          "total_unknown": 9,
+          "recall_known": 0.25
+        },
+        "injected": {
+          "known_positives": 3,
+          "known_hits": 1,
+          "known_false_positives": 0,
+          "queued_unknown": 0,
+          "total_unknown": 0,
+          "recall_known": 0.3333333333333333
+        }
+      }
+    }
+  }
+}

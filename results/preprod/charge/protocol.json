@@ -1,0 +1,74 @@
+{
+  "frozen_utc": "2026-12-05T08:21:22.274578+00:00",
+  "pilot_sha256": "1654cfe3fe7cf0e68f41030b8ef3122d77c570312ff764277d0ca8871e6fd76e",
+  "workload": {
+    "sha256": "ac3875e2b81d008ce7b07d7f36c58384e7634b24ad49db41363a227472794876",
+    "seed": 10596377,
+    "test_manifest_sha256": "6b02636e256991ed3221e7b02433c4e79bbad654afc3bf853dc50d70c07d8b70",
+    "requests_in_cycle": 128,
+    "batch_cycle": [
+      1,
+      8,
+      8,
+      1
+    ],
+    "modalities": "all available",
+    "timing": "fixed arrivals; planned arrival through HTTP body parsing; no client queue feedback",
+    "active_timeout_s": 2.0,
+    "max_generator_inflight": 128
+  },
+  "objectives": {
+    "success_pct_min": 99.5,
+    "p95_ms_max": 600,
+    "p99_ms_max": 1200,
+    "generator_p99_lag_ms_max": 25,
+    "generator_sheds_max": 0,
+    "soak_worker_rss_growth_mib_max": 100,
+    "soak_dispatch_span_s_min": 1800,
+    "chaos_recovery_s_max": 45,
+    "rollout_success_pct_min": 99.0
+  },
+  "soak": {
+    "rate": 3.0,
+    "duration_s": 1802
+  },
+  "capacity": {
+    "rates": [
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0,
+      12.0
+    ],
+    "duration_s_per_stage": 30,
+    "routes": {
+      "one": [
+        "a"
+      ],
+      "two": [
+        "a",
+        "b"
+      ]
+    },
+    "decision": "highest measured level meeting every latency, availability and generator bound"
+  },
+  "resilience": {
+    "rate": 2.0,
+    "fault_s": 15,
+    "offline_hold_s": 20,
+    "fault_run_s": 105,
+    "rollout_start_s": 15,
+    "rollout_step_hold_s": 12,
+    "full_v2_hold_s": 18,
+    "rollout_run_s": 195
+  },
+  "selection_rationale": "The two-worker pilot had full success at 2 and 6 requests/s, but p95 rose from around 400 to 700 ms and top stages timed out. Use 3 requests/s for the soak and a 600 ms p95 target, with 2 requests/s during replica replacements to reserve single-worker headroom. Exclude first-use Windows CPU-counter setup from measured time.",
+  "environment": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6",
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "ram_mib": 16069
+  }
+}
