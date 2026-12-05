@@ -1,0 +1,32 @@
+{
+  "protocol_sha256": "43599e943d983ac48aa7c2dbeeced7a0357e6830e1ce25313602e98d5cfc472c",
+  "rows": 60,
+  "reviewed_budget": 3,
+  "synthetic_cases": 3,
+  "human_ground_truth": "pending separate blind adjudication",
+  "shared_review_slots": 1,
+  "methods": {
+    "concat": {
+      "queue_size": 3,
+      "known_positives": 3,
+      "known_hits": 2,
+      "queue_indeterminate_or_unreviewed": 0,
+      "precision_known_lower": 0.6666666666666666,
+      "precision_possible_upper": 0.6666666666666666,
+      "recall_known": 0.6666666666666666,
+      "recall_possible_lower": 0.6666666666666666,
+      "recall_possible_upper": 0.6666666666666666
+    },
+    "color_rule": {
+      "queue_size": 3,
+      "known_positives": 3,
+      "known_hits": 1,
+      "queue_indeterminate_or_unreviewed": 0,
+      "precision_known_lower": 0.3333333333333333,
+      "precision_possible_upper": 0.3333333333333333,
+      "recall_known": 0.3333333333333333,
+      "recall_possible_lower": 0.3333333333333333,
+      "recall_possible_upper": 0.3333333333333333
+    }
+  }
+}

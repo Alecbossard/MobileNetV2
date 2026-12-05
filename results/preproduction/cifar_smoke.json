@@ -1,0 +1,19 @@
+{
+  "command": "python train.py --smoke",
+  "dataset": "CIFAR-100 fine labels (actual Keras dataset)",
+  "train_rows": 4,
+  "validation_rows": 4,
+  "test_rows": 4,
+  "epochs_by_stage": [
+    1,
+    1
+  ],
+  "output_shape": [
+    null,
+    100
+  ],
+  "checkpoint_roundtrip": true,
+  "precision": "float32",
+  "training_log": "data/cifar-smoke.log",
+  "final_model_sha256": "8eabbb7b62ab5e94e0fa3156e0fbc4a8f0fb8ea469203841c8895e06059719ae"
+}

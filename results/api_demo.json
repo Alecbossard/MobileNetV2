@@ -1,0 +1,181 @@
+{
+  "model": "concat",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "logical_cpus": 16,
+    "python": "3.12.6"
+  },
+  "latency_protocol": {
+    "scope": "Sequential localhost HTTP round trips on complete listings with distinct image paths, including JSON encode/decode and server scoring. Images are read and base64-encoded before timing.",
+    "warmup_requests_per_batch": 3,
+    "requests_per_batch": 30,
+    "percentile_method": "inclusive linear interpolation"
+  },
+  "latencies": [
+    {
+      "batch_size": 1,
+      "median_ms": 92.537,
+      "p95_ms": 98.795,
+      "samples_ms": [
+        93.285,
+        91.26,
+        93.758,
+        91.01,
+        91.196,
+        89.689,
+        87.91,
+        91.887,
+        94.35,
+        92.703,
+        92.372,
+        101.207,
+        91.793,
+        92.703,
+        90.013,
+        91.105,
+        96.439,
+        92.783,
+        93.343,
+        99.765,
+        91.458,
+        93.752,
+        91.648,
+        89.259,
+        96.858,
+        96.34,
+        97.61,
+        90.476,
+        91.644,
+        95.035
+      ]
+    },
+    {
+      "batch_size": 8,
+      "median_ms": 139.217,
+      "p95_ms": 154.697,
+      "samples_ms": [
+        139.453,
+        135.277,
+        135.445,
+        133.384,
+        140.052,
+        140.763,
+        155.084,
+        151.495,
+        144.623,
+        140.167,
+        138.981,
+        141.632,
+        138.425,
+        136.893,
+        135.562,
+        133.954,
+        142.075,
+        145.498,
+        145.386,
+        147.364,
+        135.876,
+        135.316,
+        136.69,
+        137.386,
+        136.106,
+        132.6,
+        168.434,
+        154.225,
+        138.885,
+        145.123
+      ]
+    },
+    {
+      "batch_size": 16,
+      "median_ms": 179.258,
+      "p95_ms": 202.023,
+      "samples_ms": [
+        203.147,
+        179.069,
+        183.682,
+        180.149,
+        178.838,
+        196.276,
+        195.476,
+        199.654,
+        209.572,
+        200.65,
+        177.647,
+        181.978,
+        175.702,
+        174.003,
+        178.098,
+        185.234,
+        178.787,
+        168.846,
+        183.405,
+        172.661,
+        178.997,
+        183.07,
+        176.532,
+        180.073,
+        178.003,
+        177.567,
+        178.227,
+        179.447,
+        171.24,
+        180.167
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "id": "demo-missing-image_base64",
+      "score": 0.7219637036323547,
+      "rank": 1,
+      "kind": "clean",
+      "label": 0,
+      "missing": "image_base64",
+      "source_id": "0072dc22016eb1fa443c0603"
+    },
+    {
+      "id": "demo-missing-attributes",
+      "score": 0.6010318398475647,
+      "rank": 2,
+      "kind": "photo_swap",
+      "label": 1,
+      "missing": "attributes",
+      "source_id": "0379fa78b396c405850083ab"
+    },
+    {
+      "id": "0379fa78b396c405850083ab",
+      "score": 0.560836136341095,
+      "rank": 3,
+      "kind": "photo_swap",
+      "label": 1,
+      "missing": null
+    },
+    {
+      "id": "00d7f7f9ee1b8246272b6992",
+      "score": 0.5593681335449219,
+      "rank": 4,
+      "kind": "attribute_edit",
+      "label": 1,
+      "missing": null
+    },
+    {
+      "id": "demo-missing-title",
+      "score": 0.5353450775146484,
+      "rank": 5,
+      "kind": "attribute_edit",
+      "label": 1,
+      "missing": "title",
+      "source_id": "00d7f7f9ee1b8246272b6992"
+    },
+    {
+      "id": "0072dc22016eb1fa443c0603",
+      "score": 0.39411312341690063,
+      "rank": 6,
+      "kind": "clean",
+      "label": 0,
+      "missing": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "bundle_sha256": "d82a273317d13723dfcb50b467435b49cba7e70c8dc5d0301c32277e24d799eb",
+  "exact_rank_parity": true,
+  "fixture_sha256": "8d1215db5fe9f0d298695d2b1eeb00d65f4e68c9a1835d6a4c75a6e976a143d7",
+  "max_absolute_score_error": 0.0,
+  "model": "concat",
+  "offline_ranked": [
+    {
+      "id": "fixture-missing-image",
+      "rank": 1,
+      "score": 0.7219637036323547
+    },
+    {
+      "id": "fixture-missing-attributes",
+      "rank": 2,
+      "score": 0.6010318398475647
+    },
+    {
+      "id": "0379fa78b396c405850083ab",
+      "rank": 3,
+      "score": 0.560836136341095
+    },
+    {
+      "id": "00d7f7f9ee1b8246272b6992",
+      "rank": 4,
+      "score": 0.5593681335449219
+    },
+    {
+      "id": "fixture-missing-title",
+      "rank": 5,
+      "score": 0.5353450775146484
+    },
+    {
+      "id": "0072dc22016eb1fa443c0603",
+      "rank": 6,
+      "score": 0.39411312341690063
+    }
+  ],
+  "online_ranked": [
+    {
+      "id": "fixture-missing-image",
+      "rank": 1,
+      "score": 0.7219637036323547
+    },
+    {
+      "id": "fixture-missing-attributes",
+      "rank": 2,
+      "score": 0.6010318398475647
+    },
+    {
+      "id": "0379fa78b396c405850083ab",
+      "rank": 3,
+      "score": 0.560836136341095
+    },
+    {
+      "id": "00d7f7f9ee1b8246272b6992",
+      "rank": 4,
+      "score": 0.5593681335449219
+    },
+    {
+      "id": "fixture-missing-title",
+      "rank": 5,
+      "score": 0.5353450775146484
+    },
+    {
+      "id": "0072dc22016eb1fa443c0603",
+      "rank": 6,
+      "score": 0.39411312341690063
+    }
+  ],
+  "payload_sha256": "0fa6c434560c0267a50f9ba9f202734bfb08cca22417ab4cfcf76d251e4b0f3c",
+  "pid": 9400,
+  "release": "v2",
+  "release_sha256": "6d497d2617859dab77c080005be4d082defdac424f5cdbf02f1abe10f6206bbc",
+  "replica": "b",
+  "runtime_profile": {
+    "blas_threads": 1,
+    "tf_inter_threads": 1,
+    "tf_intra_threads": 2
+  },
+  "score_atol": 1e-06,
+  "status": "ready"
+}

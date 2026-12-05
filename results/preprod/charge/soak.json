@@ -1,0 +1,604 @@
+{
+  "requests": 5407,
+  "successes": 5407,
+  "success_pct": 100.0,
+  "offered_req_s": 3.001,
+  "successful_req_s": 3.001,
+  "offered_listings_s": 13.504,
+  "successful_listings_s": 13.504,
+  "dispatch_span_s": 1801.996333,
+  "latency_ms": {
+    "p50": 129.708,
+    "p95": 164.938,
+    "p99": 175.365
+  },
+  "all_outcome_latency_ms": {
+    "p50": 129.708,
+    "p95": 164.938,
+    "p99": 175.365
+  },
+  "scheduler_lag_ms": {
+    "p50": 1.144,
+    "p95": 2.025,
+    "p99": 13.026
+  },
+  "outcomes": {
+    "ok": 5407
+  },
+  "attempt_outcomes": {
+    "ok": 5407
+  },
+  "retried_requests": 0,
+  "replica_successes": {
+    "a": 2704,
+    "b": 2703
+  },
+  "release_successes": {
+    "v1": 5407
+  },
+  "by_batch": {
+    "1": {
+      "requests": 2703,
+      "successes": 2703,
+      "latency_ms": {
+        "p50": 98.91,
+        "p95": 111.205,
+        "p99": 119.802
+      }
+    },
+    "8": {
+      "requests": 2704,
+      "successes": 2704,
+      "latency_ms": {
+        "p50": 158.321,
+        "p95": 170.513,
+        "p99": 183.514
+      }
+    }
+  },
+  "target_req_s": 3.0,
+  "duration_s": 1802,
+  "route": [
+    "a",
+    "b"
+  ],
+  "peak_inflight": 1,
+  "resources": {
+    "samples": 1768,
+    "host_logical_cpus": 16,
+    "host_cpu_pct": {
+      "p50": 6.6,
+      "p95": 12.67,
+      "p99": 16.034
+    },
+    "host_available_mib_min": 7291.21,
+    "processes": {
+      "generator": {
+        "samples": 1768,
+        "cpu_pct_single_core_100": {
+          "p50": 4.5,
+          "p95": 7.7,
+          "p99": 9.134
+        },
+        "rss_mib_max": 59.66,
+        "rss_mib_first": 48.8,
+        "rss_mib_last": 59.66,
+        "rss_mib_late_minus_early": 9.37,
+        "threads_max": 23
+      },
+      "a/v1/5096": {
+        "samples": 1767,
+        "cpu_pct_single_core_100": {
+          "p50": 18.8,
+          "p95": 26.2,
+          "p99": 28.1
+        },
+        "rss_mib_max": 658.82,
+        "rss_mib_first": 655.04,
+        "rss_mib_last": 647.03,
+        "rss_mib_late_minus_early": -8.15,
+        "threads_max": 7
+      },
+      "b/v1/18224": {
+        "samples": 1767,
+        "cpu_pct_single_core_100": {
+          "p50": 19.7,
+          "p95": 26.1,
+          "p99": 28.1
+        },
+        "rss_mib_max": 670.66,
+        "rss_mib_first": 666.24,
+        "rss_mib_last": 657.84,
+        "rss_mib_late_minus_early": -8.56,
+        "threads_max": 7
+      }
+    }
+  },
+  "timeline": [
+    {
+      "elapsed_s": 0.015704,
+      "event": "readiness",
+      "replica": "a",
+      "ready": true,
+      "release": "v1",
+      "pid": 5096
+    },
+    {
+      "elapsed_s": 0.015744,
+      "event": "readiness",
+      "replica": "b",
+      "ready": true,
+      "release": "v1",
+      "pid": 18224
+    }
+  ],
+  "windows": [
+    {
+      "start_s": 0,
+      "end_s": 300,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.663662,
+      "latency_ms": {
+        "p50": 129.164,
+        "p95": 165.16,
+        "p99": 179.112
+      },
+      "all_outcome_latency_ms": {
+        "p50": 129.164,
+        "p95": 165.16,
+        "p99": 179.112
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.148,
+        "p95": 2.012,
+        "p99": 12.612
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 99.014,
+            "p95": 111.642,
+            "p99": 118.331
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 158.209,
+            "p95": 170.303,
+            "p99": 186.506
+          }
+        }
+      }
+    },
+    {
+      "start_s": 300,
+      "end_s": 600,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.666787,
+      "latency_ms": {
+        "p50": 127.159,
+        "p95": 164.85,
+        "p99": 182.885
+      },
+      "all_outcome_latency_ms": {
+        "p50": 127.159,
+        "p95": 164.85,
+        "p99": 182.885
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.128,
+        "p95": 2.205,
+        "p99": 12.606
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 98.551,
+            "p95": 110.275,
+            "p99": 118.376
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 158.615,
+            "p95": 170.777,
+            "p99": 189.748
+          }
+        }
+      }
+    },
+    {
+      "start_s": 600,
+      "end_s": 900,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.666732,
+      "latency_ms": {
+        "p50": 127.29,
+        "p95": 164.476,
+        "p99": 174.396
+      },
+      "all_outcome_latency_ms": {
+        "p50": 127.29,
+        "p95": 164.476,
+        "p99": 174.396
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.164,
+        "p95": 1.95,
+        "p99": 12.901
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 99.047,
+            "p95": 109.783,
+            "p99": 113.634
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 158.356,
+            "p95": 169.888,
+            "p99": 180.781
+          }
+        }
+      }
+    },
+    {
+      "start_s": 900,
+      "end_s": 1200,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.667033,
+      "latency_ms": {
+        "p50": 126.858,
+        "p95": 165.25,
+        "p99": 178.288
+      },
+      "all_outcome_latency_ms": {
+        "p50": 126.858,
+        "p95": 165.25,
+        "p99": 178.288
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.163,
+        "p95": 2.142,
+        "p99": 13.474
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 98.931,
+            "p95": 111.624,
+            "p99": 119.986
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 157.95,
+            "p95": 171.38,
+            "p99": 186.302
+          }
+        }
+      }
+    },
+    {
+      "start_s": 1200,
+      "end_s": 1500,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.654786,
+      "latency_ms": {
+        "p50": 132.077,
+        "p95": 165.772,
+        "p99": 173.834
+      },
+      "all_outcome_latency_ms": {
+        "p50": 132.077,
+        "p95": 165.772,
+        "p99": 173.834
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.134,
+        "p95": 1.981,
+        "p99": 13.081
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 99.051,
+            "p95": 111.61,
+            "p99": 121.575
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 158.344,
+            "p95": 171.414,
+            "p99": 178.972
+          }
+        }
+      }
+    },
+    {
+      "start_s": 1500,
+      "end_s": 1800,
+      "requests": 900,
+      "successes": 900,
+      "success_pct": 100.0,
+      "offered_req_s": 3.0,
+      "successful_req_s": 3.0,
+      "offered_listings_s": 13.5,
+      "successful_listings_s": 13.5,
+      "dispatch_span_s": 299.666028,
+      "latency_ms": {
+        "p50": 130.327,
+        "p95": 163.916,
+        "p99": 173.215
+      },
+      "all_outcome_latency_ms": {
+        "p50": 130.327,
+        "p95": 163.916,
+        "p99": 173.215
+      },
+      "scheduler_lag_ms": {
+        "p50": 1.134,
+        "p95": 1.853,
+        "p99": 12.871
+      },
+      "outcomes": {
+        "ok": 900
+      },
+      "attempt_outcomes": {
+        "ok": 900
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 450,
+        "b": 450
+      },
+      "release_successes": {
+        "v1": 900
+      },
+      "by_batch": {
+        "1": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 98.835,
+            "p95": 111.246,
+            "p99": 119.621
+          }
+        },
+        "8": {
+          "requests": 450,
+          "successes": 450,
+          "latency_ms": {
+            "p50": 158.179,
+            "p95": 167.875,
+            "p99": 174.516
+          }
+        }
+      }
+    },
+    {
+      "start_s": 1800,
+      "end_s": 1802,
+      "requests": 7,
+      "successes": 7,
+      "success_pct": 100.0,
+      "offered_req_s": 3.5,
+      "successful_req_s": 3.5,
+      "offered_listings_s": 17.5,
+      "successful_listings_s": 17.5,
+      "dispatch_span_s": 1.999787,
+      "latency_ms": {
+        "p50": 148.947,
+        "p95": 160.989,
+        "p99": 161.465
+      },
+      "all_outcome_latency_ms": {
+        "p50": 148.947,
+        "p95": 160.989,
+        "p99": 161.465
+      },
+      "scheduler_lag_ms": {
+        "p50": 0.99,
+        "p95": 1.178,
+        "p99": 1.228
+      },
+      "outcomes": {
+        "ok": 7
+      },
+      "attempt_outcomes": {
+        "ok": 7
+      },
+      "retried_requests": 0,
+      "replica_successes": {
+        "a": 4,
+        "b": 3
+      },
+      "release_successes": {
+        "v1": 7
+      },
+      "by_batch": {
+        "1": {
+          "requests": 3,
+          "successes": 3,
+          "latency_ms": {
+            "p50": 88.383,
+            "p95": 100.223,
+            "p99": 101.276
+          }
+        },
+        "8": {
+          "requests": 4,
+          "successes": 4,
+          "latency_ms": {
+            "p50": 156.245,
+            "p95": 161.287,
+            "p99": 161.525
+          }
+        }
+      }
+    }
+  ],
+  "starting_replicas": {
+    "a": {
+      "status": "ready",
+      "model": "concat",
+      "replica": "a",
+      "release": "v1",
+      "bundle_sha256": "d82a273317d13723dfcb50b467435b49cba7e70c8dc5d0301c32277e24d799eb",
+      "release_sha256": "60bf8bc8ffd0f164c48274fbe176b0fa39210a3eb1296c258779519942721f0f",
+      "runtime_profile": {
+        "blas_threads": 1,
+        "tf_inter_threads": 1,
+        "tf_intra_threads": 1
+      },
+      "pid": 5096
+    },
+    "b": {
+      "status": "ready",
+      "model": "concat",
+      "replica": "b",
+      "release": "v1",
+      "bundle_sha256": "d82a273317d13723dfcb50b467435b49cba7e70c8dc5d0301c32277e24d799eb",
+      "release_sha256": "60bf8bc8ffd0f164c48274fbe176b0fa39210a3eb1296c258779519942721f0f",
+      "runtime_profile": {
+        "blas_threads": 1,
+        "tf_inter_threads": 1,
+        "tf_intra_threads": 1
+      },
+      "pid": 18224
+    }
+  },
+  "assessment": {
+    "success": true,
+    "p95_latency": true,
+    "p99_latency": true,
+    "generator_lag": true,
+    "generator_sheds": true,
+    "dispatch_span": true,
+    "memory": true,
+    "both_replicas_serving": true
+  }
+}
